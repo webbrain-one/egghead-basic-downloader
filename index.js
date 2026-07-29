@@ -29,6 +29,10 @@ const download = async cmd => {
   await sleep(10000)
 }
 // document.querySelectorAll("[href*='/lessons/']").forEach( a => console.log(a.href))
+if (!url) {
+  logger("Please provide a URL: npm run start [url]", { result: "error" })
+  process.exit(1)
+}
 async function main(url) {
   const html = await r(url)
   const $ = cheerio.load(html)
